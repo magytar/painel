@@ -108,6 +108,7 @@ const Produtos = () => {
       <div className="container">
         {menucompra ? (
         <div className='menucompra'>
+            <p style={{color:"red", fontWeight:1000, fontSize:25}} onClick={() => setmenucompra(false)}>X</p>
             <p>Precisamos do seu e-mail para concluir a compra. Após a confirmação, o produto será enviado diretamente para ele.</p>
             <input placeholder='email'></input>
             <button onClick={() => compraragora()}>Comprar</button>
