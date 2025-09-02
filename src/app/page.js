@@ -1,103 +1,264 @@
-import Image from "next/image";
+'use client'
+import { useState } from 'react';
+import Head from 'next/head';
+import Image from "next/image"
 
+import Img_netflix from "./imgs/netflix.webp"
+import Img_primevideo from "./imgs/primevideo.png"
+import Img_capcut from "./imgs/capcut.png"
+import { useRouter } from "next/navigation";
+
+// Componente Header
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <header className="header">
+      <div className="container">
+        <div className="logo">
+          <h2>VitrineMR</h2>
+        </div>
+        <nav className={`nav ${isMenuOpen ? 'nav-open' : ''}`}>
+          <ul>
+            <li><a href="#consultas">Consultas</a></li>
+            <li><a href="#produtos">Produtos</a></li>
+            <li><a href="#ccs">CCS</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <button 
+          className="menu-toggle"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+  );
+};
+
+// Componente Hero
+const Hero = () => {
+  return (
+    <section className="hero">
+      <div className="container">
+        <div className="hero-content">
+          <h1>Bem-vindo ao Nosso Site</h1>
+          <p>Oferecemos soluções completas para suas necessidades digitais</p>
+          <button className="cta-button">Começar Agora</button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Componente Consultas
+const Consultas = () => {
+  return (
+    <section id="consultas" className="section">
+      <div className="container">
+        <h2>Consultas</h2>
+        <div className="cards-grid">
+          <div className="card">
+            <h3>Consultas Digital</h3>
+            <p>Consulte em nosso grupo, CPF, NOME, TELEFONE, PLACA, RG, IP, CEP, VIZINHOS, entre outros</p>
+            <button>COMPRAR</button>
+          </div>
+          <div className="card">
+            <h3>Todas as bases</h3>
+            <p>Todas as bases atualizadas 2025</p>
+          </div>
+          <div className="card">
+            <h3>Api</h3>
+            <p>Aqui pode comprar API para seu negocio</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Componente Produtos
+const Produtos = () => {
+
+  const router = useRouter()
+  const [menucompra, setmenucompra] = useState(false)
+  const [linkurl, setlink] = useState("")
+
+  const produtos = [
+    { nome: 'NETFLIX 1 MES', preco: 'R$ 12', descricao: '3 TELA', img: Img_netflix, estoque:5, link: "https://boltpagamentos.com.br/checkout/6a78e582-16b8-4d87-b521-bc0819501166?offer=f5d69298-c7eb-47a4-bb56-68239265c80e"},
+    { nome: 'PRIME VIDEO 3 MES', preco: 'R$ 35', descricao: 'COMPLETA', img: Img_primevideo, estoque: 2, link: "https://boltpagamentos.com.br/checkout/057d91cc-ee2f-407e-8a56-d7f6fda6c7e5?offer=5aa42fbb-712e-484a-8a8d-5a0d7bf91bb5" },
+    { nome: 'CAPCUT INFINITO', preco: 'R$ 25', descricao: 'App Completo', img:Img_capcut, estoque: 9999, link: "https://boltpagamentos.com.br/checkout/5d5be24f-6e3d-4c34-b05b-991af26ad707?offer=955db0bc-9b34-4ad1-a6fd-64077553560a" }
+  ];
+
+  function openMenuCompra(link){
+    setmenucompra(true)
+    setlink(link)
+    console.log(menucompra)
+    //router.push(link)
+  }
+
+  function compraragora() {
+    router.push(linkurl)
+  }
+
+  return (
+    <section id="produtos" className="section">
+      
+      <div className="container">
+        {menucompra ? (
+        <div className='menucompra'>
+            <p>Precisamos do seu e-mail para concluir a compra. Após a confirmação, o produto será enviado diretamente para ele.</p>
+            <input placeholder='email'></input>
+            <button onClick={() => compraragora()}>Comprar</button>
+
+        </div>
+      ): (
+        <div></div>
+      )}
+        <h2>Produtos</h2>
+        <div className="products-grid">
+          {produtos.map((produto, index) => (
+            <div key={index} className="product-card">
+              <Image src={produto.img} width={100} height={60} alt='image'></Image>
+              <h3>{produto.nome}</h3>
+              <div className="price">{produto.preco}</div>
+              <p>{produto.descricao}</p>
+              <p>Disponivel: {produto.estoque}</p>
+              <button className="product-button" onClick={() => openMenuCompra(produto.link)}>Comprar</button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Componente CSS
+const CssSection = () => {
+  return (
+    <section id="ccs" className="section">
+      <div className="container">
+        <h2>INFOS CCS Completa</h2>
+        <div className="css-showcase">
+          <div className="showcase-item">
+            <h3>INFO CC</h3>
+            <p>Número do cartão, Validade, Código de segurança, CPF</p>
+            <button>ADQUIRIR</button>
+          </div>
+          <div className="showcase-item">
+            <h3>CCS, BR e EUA</h3>
+            <p>(CCs) brasileiros e americanos</p>
+          </div>
+          <div className="showcase-item">
+            <h3>Devolução de compra</h3>
+            <p>Caso o produto não funcione conforme o esperado, garantimos a devolução integral do valor pago</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Componente Contato
+const Contato = () => {
+  const [formData, setFormData] = useState({
+    nome: '',
+    email: '',
+    mensagem: ''
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Dados do formulário:', formData);
+    alert('Mensagem enviada com sucesso!');
+    setFormData({ nome: '', email: '', mensagem: '' });
+  };
+
+  return (
+    <section id="contato" className="section">
+      <div className="container">
+        <h2>Contato</h2>
+        <div className="contact-content">
+          <div className="contact-info">
+            <h3>Entre em Contato</h3>
+            <p>📧 contato@meusite.com</p>
+            <p>📱 (11) 99999-9999</p>
+            <p>📍 São Paulo, SP</p>
+          </div>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              name="nome"
+              placeholder="Seu Nome"
+              value={formData.nome}
+              onChange={handleChange}
+              required
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Seu Email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+            <textarea
+              name="mensagem"
+              placeholder="Sua Mensagem"
+              rows="5"
+              value={formData.mensagem}
+              onChange={handleChange}
+              required
+            ></textarea>
+            <button type="submit">Enviar Mensagem</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Componente Footer
+const Footer = () => {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <p>&copy; 2025 MeuSite. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  );
+};
+
+// Componente Principal
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      <Head>
+        <title>VitrineMr</title>
+        <meta name="description" content="Soluções completas para suas necessidades digitais" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      <div className="app">
+        <Header />
+        <main>
+          <Hero />
+          <Consultas />
+          <Produtos />
+          <CssSection />
+          <Contato />
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 }
