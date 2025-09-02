@@ -54,6 +54,13 @@ const Hero = () => {
 
 // Componente Consultas
 const Consultas = () => {
+
+  const router = useRouter()
+
+  function redirect() {
+    router.push("https://wa.me/5519994378031?text=Olá,%20quero%20saber%20mais%20sobre%20o%20produto!")
+  }
+
   return (
     <section id="consultas" className="section">
       <div className="container">
@@ -62,7 +69,7 @@ const Consultas = () => {
           <div className="card">
             <h3>Consultas Digital</h3>
             <p>Consulte em nosso grupo, CPF, NOME, TELEFONE, PLACA, RG, IP, CEP, VIZINHOS, entre outros</p>
-            <button>COMPRAR</button>
+            <button onClick={() => redirect()} style={{width:130, height:35, border:"none", borderRadius:5, backgroundColor:"rgba(64, 144, 235, 1)", color:"white", cursor:"pointer"}}>COMPRAR</button>
           </div>
           <div className="card">
             <h3>Todas as bases</h3>
@@ -108,7 +115,7 @@ const Produtos = () => {
       <div className="container">
         {menucompra ? (
         <div className='menucompra'>
-            <p style={{color:"red", fontWeight:1000, fontSize:25}} onClick={() => setmenucompra(false)}>X</p>
+            <p style={{color:"red", fontWeight:1000, fontSize:25, cursor:"pointer"}} onClick={() => setmenucompra(false)}>X</p>
             <p>Precisamos do seu e-mail para concluir a compra. Após a confirmação, o produto será enviado diretamente para ele.</p>
             <input placeholder='email'></input>
             <button onClick={() => compraragora()}>Comprar</button>
@@ -137,6 +144,13 @@ const Produtos = () => {
 
 // Componente CSS
 const CssSection = () => {
+
+  const router = useRouter()
+
+  function redirect() {
+    router.push("https://wa.me/5519994378031?text=Olá,%20quero%20saber%20mais%20sobre%20o%20produto!")
+  }
+
   return (
     <section id="ccs" className="section">
       <div className="container">
@@ -145,7 +159,7 @@ const CssSection = () => {
           <div className="showcase-item">
             <h3>INFO CC</h3>
             <p>Número do cartão, Validade, Código de segurança, CPF</p>
-            <button>ADQUIRIR</button>
+            <button onClick={() => redirect()} style={{width:130, height:35, border:"none", borderRadius:5, backgroundColor:"rgba(64, 144, 235, 1)", color:"white", cursor:"pointer"}}>COMPRAR</button>
           </div>
           <div className="showcase-item">
             <h3>CCS, BR e EUA</h3>
@@ -190,9 +204,8 @@ const Contato = () => {
         <div className="contact-content">
           <div className="contact-info">
             <h3>Entre em Contato</h3>
-            <p>📧 contato@meusite.com</p>
-            <p>📱 (11) 99999-9999</p>
-            <p>📍 São Paulo, SP</p>
+            <p>📧 andressamayer2025@gmail.com</p>
+            <p>📱 (19) 99437-8031</p>
           </div>
           <form className="contact-form" onSubmit={handleSubmit}>
             <input
